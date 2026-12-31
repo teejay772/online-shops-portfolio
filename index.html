@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six online shops: a portfolio by Nimasha Thejani Ganegoda Gei</title>
-<meta name="description" content="An interactive portfolio: chargebacks, payment partners, customer support with AI, and a monthly close, for an invented founder with six online shops.">
+<meta name="description" content="An interactive portfolio: chargebacks, payment partners, customer support with AI, suppliers, and a monthly close, for an invented founder with six online shops.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='22' rx='2' fill='%23234E5C'/%3E%3Crect x='13' y='6' width='6' height='22' fill='%23F2C230'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -30,6 +30,7 @@ a{color:#17627A}
 section{padding:clamp(3rem,7vw,5.5rem) 0}
 .mist{background:var(--mist)}
 .lead{font-size:1.2rem;color:var(--soft)}
+.job{display:inline-block;background:var(--tape);font-weight:700;padding:.15rem .7rem;margin:0 0 1rem}
 .note{font-size:.95rem;color:var(--soft)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 3.5rem;align-items:start}
 .cols>*{min-width:0}
@@ -88,17 +89,19 @@ footer{background:var(--ink);color:#fff;padding:3.5rem 0}footer a{color:#fff}foo
 <body>
 <a class="skip" href="#main">Skip to the portfolio</a>
 <header class="bar"><div class="wrap"><b>Nimasha Thejani Ganegoda Gei</b>
-<nav aria-label="Sections"><a href="#hero">Disputes</a><a href="#partner">Payment partner</a><a href="#support">Support and AI</a><a href="#month">The month</a><a href="#real">What I built</a><a href="#days">First 90 days</a></nav></div></header>
+<nav aria-label="Sections"><a href="#hero">Disputes</a><a href="#partner">Payment partner</a><a href="#support">Support and AI</a><a href="#month">The month</a><a href="#supply">Suppliers</a><a href="#real">What I built</a><a href="#days">First 90 days</a></nav></div></header>
 
 <main id="main">
 <section id="hero"><div class="wrap">
+<p class="job">Payments: keeping chargebacks low</p>
 <h1>38 customers asked their bank for the money back. How many were thieves?</h1>
+<p>This is called a <b>chargeback</b>. The customer does not ask the shop for the money, but the bank. The bank takes it back from the shop, and the shop pays a fee too. With too many of them, a shop can lose its card payments.</p>
 <p class="lead">Every parcel is one customer of an online shop. Make a guess, then open them.</p>
 <ul class="parcels" id="parcels" role="img" aria-label="38 closed parcels, one for each customer"></ul>
 <div class="guess" id="guess">
 <label for="g">Real fraud, I think:</label><input type="range" id="g" min="0" max="38" value="19"><output id="gout" for="g">19</output>
 <button id="open">Open the parcels</button></div>
-<noscript><p>This page needs JavaScript. The same portfolio is here <a href="online-shops-portfolio.pdf">as a PDF</a>.</p></noscript>
+<noscript><p>This page needs JavaScript. Most of it is also <a href="online-shops-portfolio.pdf">a PDF</a>.</p></noscript>
 
 <div id="after" hidden>
 <p class="lead" id="told" tabindex="-1"></p>
@@ -118,12 +121,13 @@ footer{background:var(--ink);color:#fff;padding:3.5rem 0}footer a{color:#fff}foo
 
 <section class="mist" id="about"><div class="wrap cols">
 <div><h2>I have not run an online shop yet. So I invented a founder who has six.</h2></div>
-<div><p>Her name is Camille. Her shops sell bedding, kitchen things, desks, children's things, outdoor gear and things for pets. I took four problems of a busy founder and worked through them, as a chief of staff would.</p>
+<div><p>Her name is Camille. Her shops sell bedding, kitchen things, desks, children's things, outdoor gear and things for pets. I took six problems of a busy founder and worked through them, as a chief of staff would.</p>
 <p><b>Invented:</b> Camille, her team, her shops and every figure about them.<br><b>Real:</b> Visa's limit, the EU rule on returns, and the three projects under "What I built".</p>
-<p>I made this page with Claude Code. I use it for speed, and I check it. If you prefer to read, here is the same work <a href="online-shops-portfolio.pdf">as a PDF of 9 pages</a>.</p></div>
+<p>I made this page with Claude Code. I use it for speed, and I check it. If you prefer to read, most of this work is also <a href="online-shops-portfolio.pdf">a PDF of 9 pages</a>.</p></div>
 </div></section>
 
 <section id="partner"><div class="wrap">
+<p class="job">Payments: a new partner and its terms</p>
 <h2>The lowest fee is the worst offer</h2>
 <p>Camille needs a second payment partner. Three made an offer. B has the lowest fee, so why would I not take it? Move the sliders and see when I would change my mind.</p>
 <div class="cols" style="margin-top:2rem"><div>
@@ -140,6 +144,7 @@ footer{background:var(--ink);color:#fff;padding:3.5rem 0}footer a{color:#fff}foo
 </div></section>
 
 <section class="mist" id="support"><div class="wrap">
+<p class="job">Customers: returns, support and the AI assistant</p>
 <h2>A button for people who change their mind</h2>
 <p>If you sell online to consumers in the EU, sending something back must be as easy as buying it. This is a real rule, and it applies since 19 June 2026. Try it as a customer. Nothing is sent or saved.</p>
 <div class="cols" style="margin-top:2rem"><div class="phone" id="phone"></div>
@@ -160,18 +165,41 @@ footer{background:var(--ink);color:#fff;padding:3.5rem 0}footer a{color:#fff}foo
 </div></section>
 
 <section id="month"><div class="wrap">
+<p class="job">Finance: the monthly close</p>
 <h2>The biggest shop, and what it leaves</h2>
 <p>February, in euros. "Left" means sales, minus goods and delivery, advertising, refunds and payment costs. Sort the shops and watch who moves.</p>
 <div class="row" role="group" aria-label="Sort the shops" style="margin:1.5rem 0 .5rem"><button data-s="sales" aria-pressed="true">By sales</button><button class="plain" data-s="left" aria-pressed="false">By money left</button><button class="plain" data-s="cents" aria-pressed="false">By cents left from each euro</button></div>
 <div class="scroll"><table><thead><tr><th>Shop</th><th class="barcol" style="width:38%" id="mh"></th><th class="n">Sales</th><th class="n">Left</th><th class="n">Cents of 1 €</th></tr></thead><tbody id="shops"></tbody></table></div>
 <p id="shopSay" style="margin-top:1rem" aria-live="polite"></p>
-<h3 style="font-size:1.6rem;margin-top:3rem">A test for the smallest shop</h3>
+<p class="job" style="margin-top:3.5rem">Growth: a new advertising channel</p>
+<h3 style="font-size:1.6rem;margin-top:0">A test for the smallest shop</h3>
 <div class="cols"><div><p>Paw sells things for pets. I would move 4,000 of advertising to it, for four weeks of short videos with three small creators who have a dog. How many orders does it need?</p>
 <div class="slide"><label for="o">Orders from the test</label><output id="oo" for="o">120</output><input type="range" id="o" min="20" max="320" value="120"></div></div>
 <div class="result" aria-live="polite"><p class="big" id="testN"></p><p id="testT"></p></div></div>
 </div></section>
 
-<section class="mist" id="real"><div class="wrap">
+<section class="mist" id="supply"><div class="wrap">
+<p class="job">Suppliers and delivery: cost, quality and time</p>
+<h2>The supplier is late. Do I change?</h2>
+<p>Fern buys its pans from a supplier who is often late. Another one is better, but each set of pans costs 1.50 more. We send 600 sets a month. Move the slider and see when I would change.</p>
+<div class="cols" style="margin-top:2rem"><div>
+<div class="slide"><label for="l">Late orders with our supplier today, of 100</label><output id="lo" for="l">12</output><input type="range" id="l" min="0" max="30" value="12"></div>
+<h3>What 100 late orders cost us, in euros</h3>
+<table><tbody>
+<tr><td>20 customers cancel. We lose our part, 15, and pay 10 for delivery</td><td class="n">500</td></tr>
+<tr><td>4 customers go to their bank: 60 back, and a fee of 20</td><td class="n">320</td></tr>
+<tr><td>100 messages to answer, about 3 each</td><td class="n">300</td></tr>
+<tr><td><b>Together, so 11.20 for each late order</b></td><td class="n"><b>1,120</b></td></tr></tbody></table>
+</div><div>
+<div class="scroll"><table><thead><tr><th>For one month, in euros</th><th class="n">Today</th><th class="n">The other</th></tr></thead><tbody id="supplies"></tbody></table></div>
+<div class="verdict" aria-live="polite"><p id="supplySay" style="margin:0"></p></div>
+</div></div>
+<p style="margin-top:2rem"><b>Before I change anything, I call the supplier.</b> I ask for a delivery date for each order, in writing, and for two weeks of our best sellers in reserve. I also open ten boxes from every delivery, because a parcel that is on time and broken is not better.</p>
+<p>And I order a small number from the other one first. A promise of "3 late orders of 100" is only a promise.</p>
+</div></section>
+
+<section id="real"><div class="wrap">
+<p class="job">AI tools in real work</p>
 <h2>Three things I really built</h2>
 <div class="cols" style="margin-top:1.5rem"><div>
 <h3 style="margin-top:0">A search that works while I sleep</h3>
@@ -188,7 +216,7 @@ footer{background:var(--ink);color:#fff;padding:3.5rem 0}footer a{color:#fff}foo
 <p class="note">The real app, filled with made-up entries.</p></div></div>
 </div></section>
 
-<section id="days"><div class="wrap">
+<section class="mist" id="days"><div class="wrap">
 <h2>My first 90 days</h2>
 <ol class="steps">
 <li><h3>Days 1 to 30: learn</h3><p>Buy something in every shop, and send one thing back. Read 100 messages from customers. An hour with each person in the team.</p><p><b>You have:</b> one page for each shop, with what it sells, what it leaves and what can break.</p></li>
@@ -272,5 +300,16 @@ const SPEND=4000, PART=45*(27000-11000-1000-700)/27000, EVEN=Math.ceil(SPEND/PAR
 function test(){const o=+$("o").value,r=Math.round(o*PART-SPEND);$("oo").textContent=o;$("testN").textContent=(r>0?"+":"")+fmt(r);$("testN").className="big "+(r<0?"bad":"good");
   $("testT").textContent=`Each order costs us ${(SPEND/o).toFixed(0)} euros of advertising. `+(o<EVEN?`We lose money. We need ${EVEN} orders to be even. And after two weeks, I stop if we have fewer than 60.`:o<WIN?`We lose nothing, but I do not call it a success yet. That begins at ${WIN} orders.`:`A success, by the line that I wrote down before the start: ${WIN} orders.`)}
 $("o").value=120;$("o").oninput=test;test();
+/* 7. the late supplier: what one late order costs, against the higher price of the better one */
+const SETS=600, PRICE=[18,19.5], LATE=(20*(15+10)+4*(60+20)+100*3)/100, OTHER=3;
+function supply(){
+  const l=+$("l").value, late=[l,OTHER].map(x=>SETS*x/100), goods=PRICE.map(p=>p*SETS), pain=late.map(x=>Math.round(x*LATE)), all=goods.map((g,i)=>g+pain[i]), d=Math.round(all[0]-all[1]);
+  let turn=0; while((turn-OTHER)/100*LATE<=PRICE[1]-PRICE[0])turn++;
+  const line=(t,a)=>`<tr><td>${t}</td>`+a.map(x=>`<td class="n">${x}</td>`).join("")+"</tr>";
+  $("lo").textContent=l;
+  $("supplies").innerHTML=line("Price of one set",PRICE.map(p=>p.toFixed(2)))+line("Late orders of 100",[l,OTHER])+line("600 sets",goods.map(fmt))+line("Cost of the late orders",pain.map(fmt))+line("<b>Together</b>",all.map(x=>`<b>${fmt(x)}</b>`));
+  $("supplySay").innerHTML=d>0?`<b>Now I would change.</b> The better supplier saves us ${fmt(d)} a month, although the price is higher.`:`<b>I would not change yet.</b> The better supplier would cost us ${fmt(-d)} more a month. My line is ${turn} late orders of 100, for two months in a row. I write it down now, before I am angry.`;
+}
+$("l").value=12;$("l").oninput=supply;supply();
 </script>
 </body></html>
