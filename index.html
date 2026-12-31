@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six online shops: a portfolio by Nimasha Thejani Ganegoda Gei</title>
+<meta name="description" content="An interactive portfolio: chargebacks, payment partners, customer support with AI, and a monthly close, for an invented founder with six online shops.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='22' rx='2' fill='%23234E5C'/%3E%3Crect x='13' y='6' width='6' height='22' fill='%23F2C230'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--ink:#10272F;--soft:#4A626B;--line:#C9D6DB;--mist:#EDF3F5;--box:#234E5C;--tape:#F2C230;--late:#1F7A94;--name:#B26B00;--refund:#6A55A8;--fraud:#B0341F;--good:#1C7446;--bad:#B0341F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;color:var(--ink);background:#fff;font:1.0625rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,4rem);margin:0 0 1rem;max-width:22ch}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 .75rem;max-width:22ch}
+h3{font-size:1.25rem;margin:2.25rem 0 .5rem;letter-spacing:-.005em}
+p{margin:0 0 1rem;max-width:65ch}
+a{color:#17627A}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.bar .wrap{display:flex;gap:.25rem 1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.bar b{font-family:"Bricolage Grotesque",sans-serif}
+.bar nav{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}.bar nav a:hover{border-color:var(--tape)}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.mist{background:var(--mist)}
+.lead{font-size:1.2rem;color:var(--soft)}
+.note{font-size:.95rem;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 3.5rem;align-items:start}
+.cols>*{min-width:0}
+/* the parcels */
+#hero{padding-top:clamp(2rem,5vw,3.75rem)}
+.parcels{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:.45rem;margin:1.75rem 0 1.5rem;padding:0;list-style:none}
+.parcels li{aspect-ratio:1/.92;border-radius:3px;background:linear-gradient(90deg,transparent 38%,var(--tape) 38% 62%,transparent 62%),var(--box);transition:opacity .3s,transform .3s}
+.open .parcels li{background:var(--c)}
+.open .parcels li.gone{opacity:.16;transform:scale(.72)}
+.guess{display:flex;gap:1rem 1.5rem;align-items:center;flex-wrap:wrap}
+.guess output{font:700 2.4rem/1 "Bricolage Grotesque",sans-serif;min-width:2ch;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--box);width:min(20rem,100%);height:2rem;margin:0}
+button,.btn{font:700 1.0625rem/1.2 "Atkinson Hyperlegible",sans-serif;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:4px;padding:.7rem 1.15rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--box);border-color:var(--box)}
+button.plain{background:#fff;color:var(--ink)}button.plain:hover{background:var(--tape);border-color:var(--ink)}
+.causes{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.causes label,.causes div{display:grid;grid-template-columns:1.4rem 2.6rem 1fr;gap:.2rem .75rem;padding:.9rem 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:baseline}
+.causes div{cursor:default}
+.causes input{width:1.2rem;height:1.2rem;accent-color:var(--box);margin:0;align-self:center}
+.causes .num{font:700 1.5rem/1 "Bricolage Grotesque",sans-serif;color:var(--c)}
+.causes small{grid-column:3;font-size:1rem;color:var(--soft)}
+.result{border-left:6px solid var(--tape);padding:.25rem 0 .25rem 1.25rem}
+.result .big{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;font-variant-numeric:tabular-nums}
+/* tables and sliders */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.65rem .5rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th.n,td.n{text-align:right;padding-right:.4rem;padding-left:.75rem}
+.scroll{overflow-x:auto}
+.slide{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;margin-bottom:1.1rem}.slide input{grid-column:1/-1;width:100%}.slide output{font-weight:700}
+.offers td.win{background:#FFF4CC}
+.verdict{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:1rem 1.25rem;margin:1.25rem 0 0;min-height:7.5rem}
+.good{color:var(--good)}.bad{color:var(--bad)}
+/* the shop on a phone */
+.phone{border:10px solid var(--ink);border-radius:26px;background:#fff;padding:1.4rem 1.2rem;width:100%;max-width:21rem;min-height:25rem;display:flex;flex-direction:column;gap:.9rem;margin:0 auto}
+.phone p{margin:0}.phone .shop{font:700 1.3rem/1 "Bricolage Grotesque",sans-serif;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+.phone label{display:block;font-size:.95rem;color:var(--soft)}.phone input{width:100%;font:inherit;color:var(--ink);padding:.5rem .6rem;border:1px solid #7C939C;border-radius:4px}
+.phone button{width:100%;margin-top:auto}.phone button+button{margin-top:0}
+.points{list-style:none;margin:0;padding:0}.points li{padding:.8rem 0 .8rem 1.1rem;border-left:5px solid var(--line)}
+.points li.on{border-color:var(--tape);background:linear-gradient(90deg,#FFF4CC,transparent)}
+/* AI or a person */
+.msg{font:500 clamp(1.4rem,3vw,2rem)/1.25 "Bricolage Grotesque",sans-serif;margin:0 0 1rem}
+.row{display:flex;gap:.75rem;flex-wrap:wrap}
+.say{min-height:8.5rem;margin-top:1.1rem}
+/* the month */
+.meter{display:block;height:1.1rem;background:var(--box);margin-top:.25rem;border-radius:1px;transition:width .3s}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;padding:0;margin:2rem 0 0;list-style:none}
+.steps li{border-top:6px solid var(--tape);padding-top:1rem}.steps h3{margin-top:0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+footer{background:var(--ink);color:#fff;padding:3.5rem 0}footer a{color:#fff}footer .btn{background:var(--tape);color:var(--ink);border-color:var(--tape)}footer .btn:hover{background:#fff;border-color:#fff}
+[hidden]{display:none!important}
+@media(max-width:820px){.cols,.steps{grid-template-columns:minmax(0,1fr)}.parcels{grid-template-columns:repeat(10,minmax(0,1fr))}.bar{position:static}html{scroll-padding-top:1rem}}
+@media(max-width:560px){.barcol{display:none}.bar nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;width:100%;padding-bottom:.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the portfolio</a>
+<header class="bar"><div class="wrap"><b>Nimasha Thejani Ganegoda Gei</b>
+<nav aria-label="Sections"><a href="#hero">Disputes</a><a href="#partner">Payment partner</a><a href="#support">Support and AI</a><a href="#month">The month</a><a href="#real">What I built</a><a href="#days">First 90 days</a></nav></div></header>
+
+<main id="main">
+<section id="hero"><div class="wrap">
+<h1>38 customers asked their bank for the money back. How many were thieves?</h1>
+<p class="lead">Every parcel is one customer of an online shop. Make a guess, then open them.</p>
+<ul class="parcels" id="parcels" role="img" aria-label="38 closed parcels, one for each customer"></ul>
+<div class="guess" id="guess">
+<label for="g">Real fraud, I think:</label><input type="range" id="g" min="0" max="38" value="19"><output id="gout" for="g">19</output>
+<button id="open">Open the parcels</button></div>
+<noscript><p>This page needs JavaScript. The same portfolio is here <a href="online-shops-portfolio.pdf">as a PDF</a>.</p></noscript>
+
+<div id="after" hidden>
+<p class="lead" id="told" tabindex="-1"></p>
+<div class="cols"><div>
+<h3 style="margin-top:0">Switch on a repair</h3>
+<ul class="causes">
+<li><label style="--c:var(--late)"><input type="checkbox" data-c="0"><span class="num">19</span><b>The parcel is late</b><small>Write to the customer on day 6, before they write to us. Saves 11.</small></label></li>
+<li><label style="--c:var(--name)"><input type="checkbox" data-c="1"><span class="num">9</span><b>"I do not know this name on my bank statement"</b><small>Show the name of the shop, and not the name of the company. Saves 7.</small></label></li>
+<li><label style="--c:var(--refund)"><input type="checkbox" data-c="2"><span class="num">6</span><b>The refund we promised did not come</b><small>Refunds leave within two working days, with a list every morning. Saves 5.</small></label></li>
+<li><div style="--c:var(--fraud)"><span></span><span class="num">4</span><b>Real fraud: a stolen card</b><small>Nothing new. Stricter checks would send good customers away.</small></div></li>
+</ul></div>
+<div class="result"><div aria-live="polite"><p class="big" id="share">2.0%</p><p id="shareText"></p></div>
+<p><b>Why it matters.</b> Visa's own limit for a shop in the EU is 1.5% since 1 April 2026, and only from 1,500 cases a month. We are far below that number. But a payment partner probably has a stricter line of its own. If it closes our account, the shop cannot sell.</p>
+<p class="note">The savings are my estimates. The limit is real: <a href="https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf">Visa's fact sheet</a>, footnote 5, read on 31 December 2026.</p></div></div>
+</div>
+</div></section>
+
+<section class="mist" id="about"><div class="wrap cols">
+<div><h2>I have not run an online shop yet. So I invented a founder who has six.</h2></div>
+<div><p>Her name is Camille. Her shops sell bedding, kitchen things, desks, children's things, outdoor gear and things for pets. I took four problems of a busy founder and worked through them, as a chief of staff would.</p>
+<p><b>Invented:</b> Camille, her team, her shops and every figure about them.<br><b>Real:</b> Visa's limit, the EU rule on returns, and the three projects under "What I built".</p>
+<p>I made this page with Claude Code. I use it for speed, and I check it. If you prefer to read, here is the same work <a href="online-shops-portfolio.pdf">as a PDF of 9 pages</a>.</p></div>
+</div></section>
+
+<section id="partner"><div class="wrap">
+<h2>The lowest fee is the worst offer</h2>
+<p>Camille needs a second payment partner. Three made an offer. B has the lowest fee, so why would I not take it? Move the sliders and see when I would change my mind.</p>
+<div class="cols" style="margin-top:2rem"><div>
+<div class="slide"><label for="v">Value of one order, in euros</label><output id="vo" for="v">60</output><input type="range" id="v" min="20" max="120" step="5" value="60"></div>
+<div class="slide"><label for="a">Payments that go through with A</label><output id="ao" for="a">91%</output><input type="range" id="a" min="80" max="96" value="91"></div>
+<div class="slide"><label for="b">Payments that go through with B</label><output id="bo" for="b">87%</output><input type="range" id="b" min="80" max="96" value="87"></div>
+<p class="note">2,000 people try to pay each month. A quarter of each order is ours, before the fee.</p>
+<button class="plain" id="reset">Back to their offers</button>
+</div><div>
+<div class="scroll"><table class="offers"><thead><tr><th>For one month, in euros</th><th class="n">A</th><th class="n">B</th><th class="n">C</th></tr></thead><tbody id="offers"></tbody></table></div>
+<div class="verdict" aria-live="polite"><p id="verdict" style="margin:0"></p></div>
+</div></div>
+<p style="margin-top:2rem"><b>And I would not believe any of these numbers yet.</b> A salesperson told me the 91%. So one payment in ten goes to A for two weeks, then every second one, and then Camille decides with real numbers.</p>
+</div></section>
+
+<section class="mist" id="support"><div class="wrap">
+<h2>A button for people who change their mind</h2>
+<p>If you sell online to consumers in the EU, sending something back must be as easy as buying it. This is a real rule, and it applies since 19 June 2026. Try it as a customer. Nothing is sent or saved.</p>
+<div class="cols" style="margin-top:2rem"><div class="phone" id="phone"></div>
+<div><ol class="points" id="points">
+<li><b>Point 1.</b> A clear function with the words "withdraw from contract here", easy to see, for the whole period.</li>
+<li><b>Point 2.</b> The customer gives a name, which order, and where to send the confirmation. No more than that.</li>
+<li><b>Point 3.</b> A second step: "confirm withdrawal". One click, and no page that tries to change your mind.</li>
+<li><b>Point 4.</b> We confirm without delay, with the content, the date and the time.</li>
+<li><b>Point 5.</b> What counts is when the customer <i>sent</i> it, and not when we read it.</li></ol>
+<p class="note" style="margin-top:1rem">In my own words, from Article 11a in <a href="https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng">Directive (EU) 2023/2673</a>, read on 31 December 2026. I am not a lawyer, and each EU country writes the rule into its own law.</p></div></div>
+
+<h3 style="margin-top:3.5rem;font-size:1.6rem">Who should answer: the AI, or a person?</h3>
+<p>Five messages arrive at Camille's shops. You decide who takes them.</p>
+<div style="margin-top:1.5rem"><p class="note" id="count" style="margin:0 0 .25rem"></p><p class="msg" id="msg"></p>
+<div class="row" id="pick"><button data-w="ai">The AI assistant</button><button data-w="person">A person</button></div>
+<div class="say"><p id="say" aria-live="polite"></p><button class="plain" id="next" hidden>Next message</button></div></div>
+<p><b>It may never</b> promise money, invent a delivery date, or pretend to be a person. Every Monday I would read 30 of its answers, chosen by chance.</p>
+</div></section>
+
+<section id="month"><div class="wrap">
+<h2>The biggest shop, and what it leaves</h2>
+<p>February, in euros. "Left" means sales, minus goods and delivery, advertising, refunds and payment costs. Sort the shops and watch who moves.</p>
+<div class="row" role="group" aria-label="Sort the shops" style="margin:1.5rem 0 .5rem"><button data-s="sales" aria-pressed="true">By sales</button><button class="plain" data-s="left" aria-pressed="false">By money left</button><button class="plain" data-s="cents" aria-pressed="false">By cents left from each euro</button></div>
+<div class="scroll"><table><thead><tr><th>Shop</th><th class="barcol" style="width:38%" id="mh"></th><th class="n">Sales</th><th class="n">Left</th><th class="n">Cents of 1 €</th></tr></thead><tbody id="shops"></tbody></table></div>
+<p id="shopSay" style="margin-top:1rem" aria-live="polite"></p>
+<h3 style="font-size:1.6rem;margin-top:3rem">A test for the smallest shop</h3>
+<div class="cols"><div><p>Paw sells things for pets. I would move 4,000 of advertising to it, for four weeks of short videos with three small creators who have a dog. How many orders does it need?</p>
+<div class="slide"><label for="o">Orders from the test</label><output id="oo" for="o">120</output><input type="range" id="o" min="20" max="320" value="120"></div></div>
+<div class="result" aria-live="polite"><p class="big" id="testN"></p><p id="testT"></p></div></div>
+</div></section>
+
+<section class="mist" id="real"><div class="wrap">
+<h2>Three things I really built</h2>
+<div class="cols" style="margin-top:1.5rem"><div>
+<h3 style="margin-top:0">A search that works while I sleep</h3>
+<p>I built it with Claude for my own job search, and a first version has run since 9 December 2026. It reads job boards, compares each advert with my list, and writes one page: what is new, what it left out and why, and what went wrong.</p>
+<p><b>It may never</b> send anything, sign in, obey a text that it reads, or fill a gap with a guess. No salary in the advert means "not stated" in my list.</p>
+<p><b>What went wrong:</b> it used a website that only copies adverts. I did not trust it. The site is forbidden now, and all 57 links to it were replaced or marked.</p>
+<p>In a shop, the same idea finds refunds that did not leave, parcels that do not move, and invoices that are missing.</p>
+<h3>The Abyss</h3>
+<p>My science journal for people who are not scientists. Each article takes a health claim and goes back to the original studies. I run it alone, with a plugin that I built with Claude to compare my numbers with the papers. <a href="https://theabyssos.com">Read it at theabyssos.com</a></p>
+</div><div>
+<h3 style="margin-top:0">Meridian, my planning assistant</h3>
+<p>One screen shows what is next, my inbox and my goals. I type or speak, and it adds, changes or finishes a task. It reads my mail, but it cannot send or delete it, because I wanted it that way. <a href="https://github.com/teejay772/meridian">See the code</a></p>
+<img src="meridian.jpg" alt="The Meridian home screen with a schedule, an inbox, goals and a box to talk to the assistant. All entries are made up." loading="lazy">
+<p class="note">The real app, filled with made-up entries.</p></div></div>
+</div></section>
+
+<section id="days"><div class="wrap">
+<h2>My first 90 days</h2>
+<ol class="steps">
+<li><h3>Days 1 to 30: learn</h3><p>Buy something in every shop, and send one thing back. Read 100 messages from customers. An hour with each person in the team.</p><p><b>You have:</b> one page for each shop, with what it sells, what it leaves and what can break.</p></li>
+<li><h3>Days 31 to 60: take over the week</h3><p>First support, then suppliers, then finance. One after the other. Close one month with the person who does it today, and the next one myself.</p><p><b>You have:</b> one message from me each week, and not twenty.</p></li>
+<li><h3>Days 61 to 90: ship one thing</h3><p>I bring three ideas, each with its cost and its stop rule. You choose one, and I ship it.</p><p><b>You have:</b> a result in numbers, and a note on what I got wrong.</p></li></ol>
+<div class="cols" style="margin-top:2.5rem"><div><h3 style="margin-top:0">What I would ask in the first hour</h3><p>Which shop would you close, if nobody was watching? Which payment partner could stop us tomorrow? What do you still do yourself, and hate?</p></div>
+<div><h3 style="margin-top:0">What I would still have to learn</h3><p>Your trade: buying, delivery and advertising. My master's degree is in chemistry, and not in business. What I bring is a way of working: read the cases one by one, calculate to the end, and test small before it is expensive.</p></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><h2>Please give me a real problem, and not an easy one.</h2>
+<p>I live in Dubai and can start immediately.</p>
+<p class="row" style="align-items:center;gap:1rem 1.5rem"><a class="btn" href="mailto:thejanieganegoda@gmail.com">Write to me</a><a href="https://www.linkedin.com/in/nimasha-thejani">LinkedIn</a><a href="online-shops-portfolio.pdf">Portfolio as a PDF</a></p>
+<p style="margin:1.5rem 0 0">Camille, her shops and their figures are invented. Made in December 2026.</p></div></footer>
+
+<script>
+const $=id=>document.getElementById(id), fmt=x=>Math.round(x).toLocaleString("en-US").replace("-","\u2212");
+/* 1. disputes: how many of each kind, and how many each repair saves */
+const KIND=[["late",19,11],["name",9,7],["refund",6,5],["fraud",4,0]], PAYMENTS=1900, EACH=68+20;
+const cases=[]; KIND.forEach((k,i)=>{for(let j=0;j<k[1];j++)cases.push([i,j<k[2]])});
+for(let i=0,s=7;i<cases.length;i++){s=(s*31+11)%97;const j=s%cases.length;[cases[i],cases[j]]=[cases[j],cases[i]]}   // mixed, but the same way every time
+cases.forEach(([k])=>{const li=document.createElement("li");li.style.setProperty("--c",`var(--${KIND[k][0]})`);$("parcels").append(li)});
+function disputes(){
+  const on=[...document.querySelectorAll("[data-c]")].filter(c=>c.checked).map(c=>+c.dataset.c), saved=on.reduce((t,k)=>t+KIND[k][2],0), left=cases.length-saved;
+  cases.forEach(([k,s],i)=>$("parcels").children[i].classList.toggle("gone",s&&on.includes(k)));
+  $("share").textContent=(left/PAYMENTS*100).toFixed(1)+"%";
+  $("shareText").textContent=`${left} disputes for 1,900 card payments.`+(saved?` That is ${saved} fewer, and at most ${fmt(saved*EACH)} euros a month, because some of this money we owe the customers anyway.`:" Now switch on a repair.");
+  $("parcels").setAttribute("aria-label",`${left} of 38 disputes are left`);
+}
+$("g").oninput=()=>{$("gout").textContent=$("g").value};
+$("open").onclick=()=>{const g=+$("g").value;$("hero").classList.add("open");$("guess").hidden=true;$("after").hidden=false;
+  $("told").textContent=(g===4?"You said 4, and you are right. ":`You said ${g}. It was 4. `)+"The other 34 began with the shop itself: a late parcel, a strange name, a refund that did not come. This is good news. We cannot stop thieves, but we can stop ourselves.";disputes();$("told").focus({preventScroll:true})};
+document.querySelectorAll("[data-c]").forEach(c=>{c.checked=false;c.onchange=disputes});
+/* 2. three offers */
+const TRY=2000, OFFER={A:{p:.014,f:.25,hold:0,days:2},B:{p:.011,f:.2,hold:.1,days:7},C:{p:.019,f:.1,hold:0,days:1}};
+function offers(){
+  const v=+$("v").value, ok={A:+$("a").value,B:+$("b").value,C:92}, r={};
+  $("vo").textContent=v;$("ao").textContent=ok.A+"%";$("bo").textContent=ok.B+"%";
+  for(const k in OFFER){const o=OFFER[k],fee=v*o.p+o.f,n=Math.round(TRY*ok[k]/100);r[k]={fee,n,left:Math.round(n*(v/4-fee)),held:Math.round(n*v*(o.hold*6+o.days/30))}}
+  const best=r.A.left>=r.B.left?"A":"B", line=(t,f,c)=>`<tr><td>${t}</td>`+["A","B","C"].map(k=>`<td class="n ${c&&k===best?"win":""}">${f(k)}</td>`).join("")+"</tr>";
+  $("offers").innerHTML=line("Their fee",k=>(OFFER[k].p*100).toFixed(1)+"% + "+OFFER[k].f.toFixed(2))+line("Fee for one order",k=>r[k].fee.toFixed(2))+line("Orders that go through",k=>fmt(r[k].n))+line("<b>What stays with us</b>",k=>`<b>${fmt(r[k].left)}</b>`,1)+line("Our money that they hold, after six months",k=>`<span class="${k==="B"?"bad":""}">${fmt(r[k].held)}</span>`)+line("Contract",k=>k==="C"?'<span class="bad">12 months, only them</span>':"Leave any month");
+  const d=Math.abs(r.A.left-r.B.left), h=r.B.held-r.A.held;
+  $("verdict").innerHTML=(best==="A"?`<b>I would take A.</b> It leaves us ${fmt(d)} more than B each month, and holds ${fmt(h)} less of our money.`:`<b>Now B leaves us ${fmt(d)} more each month.</b> But it would hold ${fmt(h)} more of our money than A. I would ask B to hold nothing back, and only then change my mind.`)+" C wants to be our only partner for a year. We want a second one so that we do not depend on one.";
+}
+function theirs(){$("v").value=60;$("a").value=91;$("b").value=87;offers()}
+["v","a","b"].forEach(k=>{$(k).oninput=offers});$("reset").onclick=theirs;theirs();
+/* 3. the return button */
+let who="Sample Customer", mail="customer@example.com";
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SCREEN=[
+ ()=>`<p class="shop">Nest</p><p><b>Order N-2041</b><br>Linen bed set, sand</p><p>Delivered. You can change your mind until the end of the period.</p><button data-go="1">Withdraw from contract here</button>`,
+ ()=>`<p class="shop">Nest</p><p><b>Order N-2041</b></p><div><label for="w">Your name</label><input id="w" autocomplete="off" value="${esc(who)}"></div><div><label for="m">Send the confirmation to</label><input id="m" autocomplete="off" value="${esc(mail)}"></div><button data-go="2">Continue</button>`,
+ ()=>`<p class="shop">Nest</p><p>${esc(who)} wants to send back order N-2041.</p><p>The confirmation goes to ${esc(mail)}.</p><button data-go="3">Confirm withdrawal</button><button class="plain" data-go="1">Change something</button>`,
+ ()=>`<p class="shop">Nest</p><p class="good"><b>We have received it.</b></p><p>${esc(who)} withdraws from order N-2041, linen bed set.</p><p>Sent on ${new Date().toLocaleString("en-GB",{dateStyle:"long",timeStyle:"short"})}.</p><p class="note">A real shop would now send this by email. This one sends nothing.</p><button class="plain" data-go="0">Start again</button>`];
+const LIT=[[0],[1],[2],[3,4]];
+function show(i,move){$("phone").innerHTML=SCREEN[i]();[...$("points").children].forEach((li,k)=>li.classList.toggle("on",LIT[i].includes(k)));
+  $("phone").querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>{if($("w")){who=$("w").value.trim()||"Sample Customer";mail=$("m").value.trim()||"customer@example.com"}show(+b.dataset.go,1)}});
+  if(move)$("phone").querySelector("input,button").focus({preventScroll:true})}
+show(0);
+/* 4. the AI or a person */
+const Q=[["\u201CWhere is my parcel?\u201D","ai","The AI looks it up and answers with a date. A person takes over if the parcel has not moved for three days."],
+ ["\u201CI will go to my bank.\u201D","person","The AI stops at once and calls us. A person phones within two hours. This is how a dispute begins, and how it can end."],
+ ["\u201CI want to send it back.\u201D","ai","The AI sends the link to the function above. No question, and no discount to make them stay. If it is outside the period, a person decides."],
+ ["\u201CIt arrived broken.\u201D","person","The AI says sorry and asks for a photo. But a person chooses, on the same day: a new one, or the money."],
+ ["A review with one star.","person","The AI may draft an answer and look for the order. A person repairs the problem first. Then we answer, with a name."]];
+let q=0,hits=0;
+function ask(){$("count").textContent=`Message ${q+1} of ${Q.length}`;$("msg").textContent=Q[q][0];$("say").textContent="";$("next").hidden=true;$("pick").hidden=false}
+$("pick").onclick=e=>{const w=e.target.dataset.w;if(!w)return;const same=w===Q[q][1];hits+=same;$("say").innerHTML=`<b>${same?"I would do the same.":"I would do it differently."}</b> ${Q[q][2]}`;$("pick").hidden=true;$("next").textContent=q<Q.length-1?"Next message":"See how often we agree";$("next").hidden=false;$("next").focus({preventScroll:true})};
+$("next").onclick=()=>{if(q<Q.length-1){q++;ask();$("pick").firstElementChild.focus({preventScroll:true})}else if(q===Q.length-1){q++;$("count").textContent="All five";$("msg").textContent=`We agree on ${hits} of ${Q.length}.`;$("say").textContent=hits===Q.length?"Then our customers would hear the same thing from both of us.":"Where we do not agree, I would like to hear why. That is a good first conversation.";$("next").textContent="Start again"}else{q=0;hits=0;ask()}};
+ask();
+/* 5. the month: sales, goods and delivery, advertising, refunds, payment costs */
+const SHOPS=[["Nest, bedding",129000,58000,36000,19000,5500],["Fern, kitchen",96000,41000,21000,6000,2600],["Slate, desks",74000,33000,17000,4000,2000],["Oak, children",61000,28000,15000,5000,1700],["Trail, outdoor",48000,21000,19000,6000,1400],["Paw, pets",27000,11000,5000,1000,700]]
+ .map(([name,sales,...cost])=>{const left=sales-cost.reduce((a,b)=>a+b);return{name,sales,left,cents:Math.round(left/sales*100)}});
+const HEAD={sales:"Compared by sales",left:"Compared by money left",cents:"Compared by cents left"}, TELL={sales:"Nest is the biggest shop. So we work the most for it.",left:"Fern leaves the most money, although it sells a quarter less than Nest.",cents:"Paw, the smallest shop, leaves 34 cents from each euro. Nest leaves 8, and Trail 1. We work the most for a shop that gives us little."};
+function shops(by){const max=Math.max(...SHOPS.map(s=>s[by]));$("mh").textContent=HEAD[by];$("shopSay").innerHTML=`<b>${TELL[by]}</b>`;
+  $("shops").innerHTML=[...SHOPS].sort((a,b)=>b[by]-a[by]).map(s=>`<tr><td>${s.name}</td><td class="barcol"><span class="meter" style="width:${Math.max(1,s[by]/max*100)}%"></span></td><td class="n">${fmt(s.sales)}</td><td class="n">${fmt(s.left)}</td><td class="n ${s.cents<10?"bad":s.cents>25?"good":""}"><b>${s.cents}</b></td></tr>`).join("");
+  document.querySelectorAll("[data-s]").forEach(b=>{const on=b.dataset.s===by;b.setAttribute("aria-pressed",on);b.classList.toggle("plain",!on)})}
+document.querySelectorAll("[data-s]").forEach(b=>{b.onclick=()=>shops(b.dataset.s)});shops("sales");
+/* 6. the test: an order of 45, and what is left of it before advertising */
+const SPEND=4000, PART=45*(27000-11000-1000-700)/27000, EVEN=Math.ceil(SPEND/PART), WIN=Math.ceil(SPEND/18);
+function test(){const o=+$("o").value,r=Math.round(o*PART-SPEND);$("oo").textContent=o;$("testN").textContent=(r>0?"+":"")+fmt(r);$("testN").className="big "+(r<0?"bad":"good");
+  $("testT").textContent=`Each order costs us ${(SPEND/o).toFixed(0)} euros of advertising. `+(o<EVEN?`We lose money. We need ${EVEN} orders to be even. And after two weeks, I stop if we have fewer than 60.`:o<WIN?`We lose nothing, but I do not call it a success yet. That begins at ${WIN} orders.`:`A success, by the line that I wrote down before the start: ${WIN} orders.`)}
+$("o").value=120;$("o").oninput=test;test();
+</script>
+</body></html>
